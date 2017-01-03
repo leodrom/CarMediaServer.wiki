@@ -14,4 +14,9 @@ We need to install **hostapd** software that will provide WiFi access point mode
 sudo apt-get update
 sudo apt-get install hostapd
 ``` 
+***Step 3. Install DHCP server***<br>
+For client configuration we need to have DHCP server. If you don't have preinstalled DHCP server you need to install **isc-dhcp-server**
+```sh
+sudo apt-get install isc-dhcp-server
+```  
 
