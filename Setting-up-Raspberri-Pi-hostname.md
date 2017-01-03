@@ -10,7 +10,7 @@ sudo nano /etc/hostname
 ```
 
 ```sh
-CarMedia
+carmedia
 ```
 
 [/etc/hosts](https://github.com/leodrom/CarMediaServer/blob/master/etc/hosts)
@@ -25,7 +25,7 @@ sudo nano /etc/hosts
 ff02::1		ip6-allnodes
 ff02::2		ip6-allrouters
 
-127.0.1.1	CarMedia
+127.0.1.1	carmedia
 ```
 
 <br>
