@@ -30,7 +30,7 @@ ff02::2		ip6-allrouters
 
 <br>
 
-reboot your rasperry pi
+Reboot your rasperry pi
 ```sh
 sudo reboot
 ```
