@@ -77,3 +77,11 @@ We aren't quite done yet, because we also need to tell **hostapd** where to look
  and find the `line #DAEMON_CONF=""` and replace it with `DAEMON_CONF="/etc/hostapd/hostapd.conf"`.
 
 Example: [/etc/default/hostapd] (https://github.com/leodrom/CarMediaServer/blob/master/etc/default/hostapd)
+
+*** Time to check our WiFi Access point***<br>
+Now we just need to start our **hostadp** services.
+
+```sh
+sudo service hostapd start 
+``` 
+Try to find WiFi network from other device. It everything was done in proper way then you should be able to discover network **CarPlay** and has an option to connect to that network without password& After connection your device should get IP address: `10.0.0.X` by CarMediaServer DHCP server.
