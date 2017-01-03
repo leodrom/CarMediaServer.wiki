@@ -1,5 +1,5 @@
 Detailed information about setting up RasperriPi as access point:<br>
-[https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/overview](https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/overview)
+[https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/)
 
 We need to setup our RasperryPI as WiFi Access Point. Ethernet cable connection is required for that setup. 
 
