@@ -29,5 +29,16 @@ sudo diskutil unmountDisk /dev/disk3
 ***Step 4: Cloning Your SD Card*** <br>
 In my example, my SD Card is /dev/disk3. In Terminal, enter the following command to create a disc image (.dmg) of your SD Card.<br>
 ```sh
-sudo dd if=/dev/disk3 of=./raspberrypi.dmg
+sudo dd bs=1m if=/dev/rdisk3 of=./raspberrypi.img
+```
+
+Now, **raspberrypi.img** in the example above is large. You can compress it afterwards by zip archive application, but it’s more efficient to compress the file as you go. To do this, you use the Unix ‘pipe’ symbol, | , to route the output of dd not to a file but to the gzip utility:
+
+```sh
+sudo dd if=/dev/rdisk3 bs=1m | gzip > ./raspberrypi.img.gz
+```
+
+Re-flashing the SD card then becomes:
+```sh
+gzip -dc ./raspberrypi.img.gz | sudo dd of=/dev/rdisk3 bs=1m
 ```
