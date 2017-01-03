@@ -30,3 +30,10 @@ sudo nano /etc/dhcp/dhcpd.conf
 Find the lines that say
 
 [TODO: I don't know which DHCP server will be installed. Let's keep that issue as open issue ]
+
+***Step 5: Configure DHCPD***
+In newer Raspian versions, interface configuration is handled by dhcpcd by default. We need to tell it to ignore **wlan0**, as we will be configuring it with a static IP address elsewhere. So open up the dhcpcd configuration file with `sudo nano /etc/dhcpcd.conf` and add the following line to the bottom of the file:
+```sh
+denyinterfaces wlan0
+``` 
+[/etc/dhcpd.conf](https://github.com/leodrom/CarMediaServer/blob/master/etc/network/interfaces)
