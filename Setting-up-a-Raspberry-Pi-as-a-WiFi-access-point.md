@@ -20,3 +20,13 @@ For client configuration we need to have DHCP server. If you don't have preinsta
 sudo apt-get install isc-dhcp-server
 ```  
 
+***Step 4: Set up DHCP server***<br>
+Next we will edit **/etc/dhcp/dhcpd.conf**, a file that sets up our DHCP server - this allows wifi connections to automatically get IP addresses, DNS, etc.
+
+Run this command to edit the file
+```sh
+sudo nano /etc/dhcp/dhcpd.conf
+```
+Find the lines that say
+
+[TODO: I don't know which DHCP server will be installed. Let's keep that issue as open issue ]
