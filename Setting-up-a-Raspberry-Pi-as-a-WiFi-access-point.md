@@ -5,7 +5,10 @@ We need to setup our RasperryPI as WiFi Access Point. Ethernet cable connection 
 
 **Step by step instruction**<br>
 
-***Step 1. Install hostapd software***<br>
+***Step 1. Setup and run your Raspberry***<br>
+Connect your RaspberryPi to Ethernet network by cable. Access your Raspberry PI over Ethernet interface by **ssh**
+
+***Step 2. Install hostapd software***<br>
 We need to install **hostapd** software that will provide WiFi access point mode. Enter the following command to install hostapd:<br>
 ```sh
 sudo apt-get update
