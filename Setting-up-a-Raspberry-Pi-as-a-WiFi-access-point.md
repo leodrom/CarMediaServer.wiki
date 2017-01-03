@@ -1,3 +1,14 @@
 Detailed information about setting up RasperriPi as access point:<br>
 [https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/overview](https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point/overview)
 
+We need to setup our RasperryPI as WiFi Access Point. Ethernet cable connection is required for that setup. 
+
+**Step by step instruction**<br>
+
+***Step 1. Install hostapd software***<br>
+We need to install **hostapd** software that will provide WiFi access point mode. Enter the following command to install hostapd:<br>
+```sh
+sudo apt-get update
+sudo apt-get install hostapd
+``` 
+
