@@ -32,7 +32,12 @@ Find the lines that say
 [TODO: I don't know which DHCP server will be installed. Let's keep that issue as open issue ]
 
 ***Step 5: Configure DHCPD***<br>
-In newer Raspian versions, interface configuration is handled by dhcpcd by default. We need to tell it to ignore **wlan0**, as we will be configuring it with a static IP address elsewhere. So open up the dhcpcd configuration file with `sudo nano /etc/dhcpcd.conf` and add the following line to the bottom of the file:
+In newer Raspian versions, interface configuration is handled by dhcpcd by default. We need to tell it to ignore **wlan0**, as we will be configuring it with a static IP address elsewhere. So open up the dhcpcd configuration file with 
+```sh
+sudo nano /etc/dhcpcd.conf
+```
+and add the following line to the bottom of the file:
+
 ```sh
 denyinterfaces wlan0
 ``` 
@@ -47,3 +52,28 @@ iface wlan0 inet static
   netmask 255.255.255.0
 ```
 Example: [/etc/network/interfaces](https://github.com/leodrom/CarMediaServer/blob/master/etc/network/interfaces)
+
+***Step 7: Configure HOSTAPD***<br>
+Next, we need to configure **hostapd**. Create a new configuration file with
+```sh
+ sudo nano /etc/hostapd/hostapd.conf
+``` 
+with the following contents:
+``` sh
+interface=wlan0
+driver=nl80211
+ssid=CarMedia
+hw_mode=g
+channel=1
+macaddr_acl=0
+```
+
+Example: [/etc/hostapd/hostapd.conf](https://github.com/leodrom/CarMediaServer/blob/master/etc/hostapd/hostapd.conf)
+
+We aren't quite done yet, because we also need to tell **hostapd** where to look for the ***config*** file when it starts up on boot. Open up the default configuration file with
+```sh
+ sudo nano /etc/default/hostapd
+```
+ and find the `line #DAEMON_CONF=""` and replace it with `DAEMON_CONF="/etc/hostapd/hostapd.conf"`.
+
+Example: [/etc/default/hostapd] (https://github.com/leodrom/CarMediaServer/blob/master/etc/default/hostapd)
