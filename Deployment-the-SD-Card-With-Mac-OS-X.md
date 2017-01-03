@@ -1,8 +1,9 @@
 Detailed information about SD card image deployment for RasperryPi: <br> [https://www.raspberrypi.org/documentation/installation/installing-images/README.md](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
 
-**Step by step example**
+**Step by step instruction**<br><br>
+*Step 1:*<br> 
+Ensure that you have inserted the SD Card, that you wish to clone, into the SD Card reader of your Mac. If your Mac does not have an internal SD Card reader, you will need to plug in an external SD Card reader via a USB socket.
 
-1. Insert SD card into your MAC
 2. Run terminal
 3. Get disk list by command `sudo diskutil list`
 
