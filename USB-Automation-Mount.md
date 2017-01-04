@@ -7,7 +7,7 @@ There is detailed information about installation and configuration of **usbmount
 
 **Step by step instruction**<br>
 
-***Step 1. Install usbmount package ***<br>
+***Step 1. Install usbmount package***<br>
 Enter the following command to install usbmount service:<br>
 ```sh
 apt-get install usbmount
@@ -54,4 +54,19 @@ drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb5
 drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb6
 drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb7
 ```
-   
+Now you can check automount/unmout functionality. Just plugin any USB data storage into your Raspberry PI device. Partition should be mounted into one of the mount points in ***/media*** folder. For my system drive were mounted into ***/media/usb0***
+
+```sh
+root@carmedia:/media# ls -l /media/usb0
+total 1568608
+drwxr-xr-x 2 root root     32768 Aug  3 19:09 $RECYCLE.BIN
+-rwxr-xr-x 1 root root 581067758 Dec 17  2013 Aladdin (1992) AV.mp4
+-rwxr-xr-x 1 root root 424587575 Dec 17  2013 Aladdin 2 The Return Of Jafar (1994) AV.mp4
+-rwxr-xr-x 1 root root 600324542 Jan  6  2016 Aladdin.1992.BDRip-AVC.mp4
+drwxr-xr-x 5 root root     32768 Aug  5 12:50 PLEX
+drwxr-xr-x 2 root root     32768 Aug  3 19:07 System Volume Information
+drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Lord of the Rings The Fellowship of the Ring (2001)
+drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Lord of the Rings The Return of the King (2003)
+drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Lord of the Rings The Two Towers (2002)
+drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Secret World of Arrietty (2010)
+```   
