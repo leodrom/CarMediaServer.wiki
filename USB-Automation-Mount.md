@@ -1,0 +1,57 @@
+Standard RASPBIAN configuration does`t has support for hot/automation USB mount and unmount operation. We need to have functionality that allows to plug and unplug any USB data storages with media content.
+
+For that functionality we need to install **usbmount** package and additionally **ntfs** support.
+
+There is detailed information about installation and configuration of **usbmount** package:
+[http://projpi.com/raspberry-pi-tips-and-hacks/raspberry-pi-automount-usb/](http://projpi.com/raspberry-pi-tips-and-hacks/raspberry-pi-automount-usb/)
+
+**Step by step instruction**<br>
+
+***Step 1. Install usbmount package ***<br>
+Enter the following command to install usbmount service:<br>
+```sh
+apt-get install usbmount
+```
+After installation you should get directory ***/media*** in root directory:
+
+```sh
+root@carmedia:/media# ls -l /
+total 88
+
+-rw-r--r--   1 root root    56 Jan  3 14:11 README.md
+drwxr-xr-x   2 root root  4096 Nov 25 17:27 bin
+drwxr-xr-x   4 root root 16384 Jan  1  1970 boot
+drwxr-xr-x  14 root root  3280 Jan  4 21:48 dev
+drwxr-xr-x  84 root root  4096 Jan  4 21:44 etc
+drwxr-xr-x   3 root root  4096 Nov 25 17:24 home
+drwxr-xr-x  17 root root  4096 Nov 25 17:30 lib
+drwx------   2 root root 16384 Nov 25 17:55 lost+found
+drwxr-xr-x  10 root root  4096 Jan  4 21:44 media
+drwxr-xr-x   2 root root  4096 Nov 25 17:19 mnt
+drwxr-xr-x   3 root root  4096 Nov 25 17:24 opt
+dr-xr-xr-x 132 root root     0 Jan  1  1970 proc
+drwx------   2 root root  4096 Jan  3 13:21 root
+drwxr-xr-x  21 root root   740 Jan  4 21:45 run
+drwxr-xr-x   2 root root  4096 Nov 25 17:31 sbin
+drwxr-xr-x   2 root root  4096 Nov 25 17:19 srv
+dr-xr-xr-x  12 root root     0 Jan  4 21:45 sys
+drwxrwxrwt   7 root root  4096 Jan  4 21:17 tmp
+drwxr-xr-x  10 root root  4096 Nov 25 17:19 usr
+drwxr-xr-x  12 root root  4096 Jan  3 21:05 var
+```
+That directory contains list of usb mount points:
+
+```sh
+root@carmedia:/media# ls -l /media
+total 32
+lrwxrwxrwx 1 root root    4 Jan  4 21:44 usb -> usb0
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb0
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb1
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb2
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb3
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb4
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb5
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb6
+drwxr-xr-x 2 root root 4096 Jan  4 21:44 usb7
+```
+   
