@@ -69,4 +69,13 @@ drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Lord of the Rings The Fellowsh
 drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Lord of the Rings The Return of the King (2003)
 drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Lord of the Rings The Two Towers (2002)
 drwxr-xr-x 2 root root     32768 Aug 22 19:31 The Secret World of Arrietty (2010)
-```   
+```
+
+***Step 2. Setting up NTFS support***<br>
+Default RASPBIAN configuration does not provides **NTFS** support. We need to install ntfs file system driver. Please execute command in your terminal:
+```sh
+sudo apt-get install ntfs-3g
+```
+
+[TODO: Need to check usb mount/unmount functionality]
+   
