@@ -78,4 +78,47 @@ sudo apt-get install ntfs-3g
 ```
 
 [TODO: Need to check usb mount/unmount functionality]
-   
+
+
+***Step 2. Constant mount point for PLEX repository***<br>
+PLEX Server needs to have permanent link to PLEX storage. With the default configuration of **usbmount** we can not guarantee that PLEX data storage will be mounted to the same directory every time. How we could detect that our drive is a PLEX video database? We can assign for the volume PLEX label. Volume PLEX label will play role of the special mark that will notice our Car Media Server that this drive contains Plex video database.
+
+For the implementation of that functionality we need to create scrip that will be executed every time when plug new usb device. That script should read volume label and if volume label will be equal to **PLEX** then script creates constant link **/media/PLEX**. That link will be used by **PLEX** server as an entry point for database. 
+
+Please create script 
+```
+/etc/usbmount/mount.d/01_create_label_symlink
+```
+and assign to that script execution flag
+```
+chmod +x /etc/usbmount/mount.d/01_create_label_symlink
+```   
+[/etc/usbmount/mount.d/01_create_label_symlink](https://github.com/leodrom/CarMediaServer/blob/master/etc/usbmount/mount.d/01_create_label_symlink) 
+
+```sh
+#!/bin/sh
+####################
+# Car Media Server #
+####################
+
+set -e
+
+ 
+# Exit if device or mountpoint is empty.
+test -z "$UM_DEVICE" && test -z "$UM_MOUNTPOINT" && exit 0
+ 
+# get volume label name
+label=`blkid -s LABEL -o value $UM_DEVICE`
+ 
+echo $label
+
+# Looking for device with the PLEX label. If PLEX label detected then we create symlink
+if [ "$label"=='PLEX' ]; then
+  ln -sf "$UM_MOUNTPOINT" "/media/PLEX"
+fi
+
+exit 0
+```
+
+There is you can find more detailed information about **mount** and **unmount** modification procedure:
+[https://esite.ch/2014/04/mounting-external-usb-drives-automatically-to-its-label/](https://esite.ch/2014/04/mounting-external-usb-drives-automatically-to-its-label/)  
